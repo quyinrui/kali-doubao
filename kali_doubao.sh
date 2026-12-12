@@ -109,7 +109,7 @@ install_font() {
     mkdir -p "$FP" 2>/dev/null
     if [ -f "$HERE/fonts/msyh.ttf" ] && [ ! -f "$FP/msyh.ttf" ]; then
         cp -f "$HERE/fonts/msyh.ttf" "$FP/" 2>/dev/null
-        wine reg add 'HKLM\\Software\\Microsoft\\Windows NT\\CurrentVersion\\Fonts' \
+        wine reg add 'HKLM\Software\Microsoft\Windows NT\CurrentVersion\Fonts' \
             /v 'Microsoft YaHei (TrueType)' /t REG_SZ /d msyh.ttf /f >/dev/null 2>&1
         say "中文字体已安装（msyh.ttf）"
     fi
