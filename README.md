@@ -1,4 +1,8 @@
+<p align="center"><img src="docs/cover.svg" width="860" alt="豆包 on Linux"></p>
+
 # 豆包 Linux 移植（Kali / Ubuntu · Wine）
+
+[English](README.en.md) · MIT · Wine 11
 
 把 **Windows 版豆包桌面客户端（官方 `Doubao.exe`）** 通过 Wine 跑在 Linux 桌面上，并附带一个命令行遥控器（CDP）。
 
