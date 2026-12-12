@@ -1,0 +1,23 @@
+# 豆包运行时产物（绝不上传客户端本体）
+*.exe
+*.msi
+*.dll
+*.log
+
+# 本机截图
+screenshots/
+shots/
+
+# 商业字体（不随仓库分发）
+fonts/*.ttf
+fonts/*.ttc
+fonts/*.otf
+
+# Python
+__pycache__/
+*.pyc
+
+# 编辑器
+.vscode/
+.idea/
+.DS_Store
