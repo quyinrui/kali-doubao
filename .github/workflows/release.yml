@@ -1,5 +1,9 @@
 name: release
 
+# 用途：仓库发版时，自动用 GITHUB_TOKEN 创建 Release。
+# 说明：仓库 topics 无法通过 GITHUB_TOKEN 设置（topics 接口需要 administration 权限，
+#       而 workflow 的 permissions 里没有这一项），请在网页 About → 齿轮里手动填。
+
 on:
   push:
     branches: [main]
@@ -10,27 +14,12 @@ on:
 
 permissions:
   contents: write
-  administration: write
 
 jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
-      - name: 设置仓库 topics
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          code=$(curl -sS -o /tmp/topics.json -w '%{http_code}' -X PUT \
-            -H "Authorization: Bearer $GH_TOKEN" \
-            -H "Accept: application/vnd.github+json" \
-            -H "X-GitHub-Api-Version: 2022-11-28" \
-            "https://api.github.com/repos/${{ github.repository }}/topics" \
-            -d '{"names":["kali-linux","wine","doubao","linux-desktop","wine-app","cdp","app-porting","wine-wrapper"]}')
-          echo "HTTP $code"
-          cat /tmp/topics.json || true
-          test "$code" = "200" || echo "topics 设置失败，跳过"
 
       - name: 创建 Release v1.0
         env:
